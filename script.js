@@ -771,7 +771,7 @@
     }
   }
   async function loadPoster() {
-    const sources = ['assets/affiche-fete.jpeg', 'assets/poster.jpeg'];
+    const sources = ['assets/fond-affiche.png', 'assets/affiche-fete.jpeg', 'assets/poster.jpeg'];
     for (const src of sources) {
       try { state.posterImg = await loadImage(src); return; } catch (_) { /* try next */ }
     }
