@@ -25,7 +25,7 @@
   // -------------------- Constants --------------------
   const W = 1080;
   const H = 1920;
-  const PHOTO = { cx: W / 2, cy: 760, r: 300 };
+  const PHOTO = { cx: W / 2, cy: 830, r: 340 };
 
   const SITE_URL = 'https://dxp226.github.io/jy-serai-aebm/';
   const SHARE_TEXT =
@@ -218,14 +218,14 @@
 
     // Gold confetti pieces (fixed)
     const pieces = [
-      [120, 420, 18, 8, 0.4, '#E7C36A'],
-      [950, 430, 16, 8, -0.5, '#F3DFA8'],
-      [160, 1120, 16, 7, 0.7, '#E7C36A'],
-      [920, 1140, 18, 8, -0.6, '#F3DFA8'],
-      [90, 1450, 14, 7, 0.2, '#EFC048'],
-      [990, 1460, 14, 7, -0.3, '#EFC048'],
-      [240, 1760, 16, 7, 0.9, '#E7C36A'],
-      [840, 1760, 16, 7, -0.9, '#E7C36A']
+      [120, 470, 18, 8, 0.4, '#E7C36A'],
+      [950, 480, 16, 8, -0.5, '#F3DFA8'],
+      [140, 1325, 16, 7, 0.7, '#E7C36A'],
+      [940, 1335, 18, 8, -0.6, '#F3DFA8'],
+      [90, 1545, 14, 7, 0.2, '#EFC048'],
+      [990, 1555, 14, 7, -0.3, '#EFC048'],
+      [240, 1820, 16, 7, 0.9, '#E7C36A'],
+      [840, 1820, 16, 7, -0.9, '#E7C36A']
     ];
     pieces.forEach(([x, y, pw, ph, rot, color]) => {
       ctx.save();
@@ -243,20 +243,20 @@
     ctx.textBaseline = 'middle';
 
     ctx.font = '58px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText('✨', 110, 520);
-    ctx.fillText('✨', 970, 540);
+    ctx.fillText('✨', 105, 560);
+    ctx.fillText('✨', 975, 580);
 
     ctx.font = '64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText('🥂', 120, 1180);
-    ctx.fillText('🎆', 960, 1190);
+    ctx.fillText('🥂', 115, 1315);
+    ctx.fillText('🎆', 965, 1325);
 
     ctx.font = '52px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-    ctx.fillText('⭐', 140, 1700);
-    ctx.fillText('🎉', 940, 1705);
+    ctx.fillText('⭐', 140, 1780);
+    ctx.fillText('🎉', 940, 1785);
 
     // "2027" badge fixed
     ctx.save();
-    ctx.translate(930, 360);
+    ctx.translate(925, 500);
     ctx.rotate(0.12);
     ctx.font = '800 40px "Montserrat", sans-serif';
     const txt = '2027';
@@ -311,7 +311,7 @@
 
     // BIG logo (zoomed)
     if (state.logoImg) {
-      const logoH = 190;
+      const logoH = 250;
       const ratio = state.logoImg.width / state.logoImg.height || 1;
       const logoW = logoH * ratio;
       // soft glow behind logo
@@ -319,16 +319,16 @@
       ctx.shadowColor = 'rgba(231,195,106,0.35)';
       ctx.shadowBlur = 30;
       ctx.globalAlpha = 0.98;
-      ctx.drawImage(state.logoImg, W / 2 - logoW / 2, 85, logoW, logoH);
+      ctx.drawImage(state.logoImg, W / 2 - logoW / 2, 70, logoW, logoH);
       ctx.restore();
     }
 
-    const brandY = 320;
+    const brandY = 365;
     ctx.fillStyle = THEME.accent;
     ctx.font = '700 30px "Montserrat", sans-serif';
     trackText('AEBM MOHAMMÉDIA', W / 2, brandY, 12);
 
-    const lineY = 358;
+    const lineY = 402;
     ctx.strokeStyle = 'rgba(231,195,106,0.65)';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -346,7 +346,7 @@
 
     ctx.fillStyle = THEME.accentSoft;
     ctx.font = 'italic 400 30px "Playfair Display", Georgia, serif';
-    ctx.fillText('présente', W / 2, 400);
+    ctx.fillText('présente', W / 2, 444);
 
     ctx.restore();
   }
@@ -437,13 +437,13 @@
     ctx.textBaseline = 'middle';
 
     const text = name.toUpperCase();
-    ctx.font = '700 34px "Montserrat", sans-serif';
+    ctx.font = '700 36px "Montserrat", sans-serif';
     const tracking = 5;
     const metrics = ctx.measureText(text);
     const textW = metrics.width + tracking * Math.max(0, text.length - 1);
-    const pillW = Math.max(320, textW + 80);
-    const pillH = 68;
-    const pillY = 1125 - pillH / 2;
+    const pillW = Math.max(340, textW + 90);
+    const pillH = 72;
+    const pillY = 1245 - pillH / 2;
     const pillX = W / 2 - pillW / 2;
 
     // shadow for separation from photo
@@ -460,7 +460,7 @@
     ctx.stroke();
 
     ctx.fillStyle = '#F6E7B8';
-    trackText(text, W / 2, 1125, tracking);
+    trackText(text, W / 2, 1245, tracking);
     ctx.restore();
   }
 
@@ -475,14 +475,14 @@
     ctx.shadowOffsetY = 8;
     ctx.fillStyle = '#FBF2D2';
     ctx.font = '800 150px "Playfair Display", Georgia, serif';
-    ctx.fillText("J'Y SERAI", W / 2, 1385);
+    ctx.fillText("J'Y SERAI", W / 2, 1475);
 
     ctx.shadowColor = 'transparent';
     ctx.shadowBlur = 0;
     ctx.shadowOffsetY = 0;
 
     // divider
-    const divY = 1475;
+    const divY = 1565;
     ctx.strokeStyle = 'rgba(231,195,106,0.75)';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -500,23 +500,13 @@
 
     // Subtitle
     ctx.fillStyle = THEME.accentSoft;
-    ctx.font = 'italic 400 54px "Playfair Display", Georgia, serif';
-    ctx.fillText('Dîner du Nouvel An 2027', W / 2, 1550);
+    ctx.font = 'italic 400 52px "Playfair Display", Georgia, serif';
+    ctx.fillText('Dîner du Nouvel An 2027', W / 2, 1635);
 
-    // Details
+    // Bottom details
     ctx.fillStyle = '#EFE7D8';
-    ctx.font = '600 28px "Montserrat", sans-serif';
-    trackText('31 DÉCEMBRE  •  21H  •  LE MANOIR', W / 2, 1635, 5);
-
-    // Bottom logo (smaller, branded)
-    if (state.logoImg) {
-      const logoH = 110;
-      const ratio = state.logoImg.width / state.logoImg.height || 1;
-      const logoW = logoH * ratio;
-      ctx.globalAlpha = 0.95;
-      ctx.drawImage(state.logoImg, W / 2 - logoW / 2, 1715, logoW, logoH);
-      ctx.globalAlpha = 1;
-    }
+    ctx.font = '700 30px "Montserrat", sans-serif';
+    trackText('AU MANOIR  •  DE 21H À 01H DU MATIN', W / 2, 1725, 4);
 
     ctx.restore();
   }
