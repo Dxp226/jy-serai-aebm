@@ -101,40 +101,10 @@
     <section class="workspace">
       <div class="controls card">
         <p class="step-label">Ton badge</p>
-        <h2 class="section-title">Personnalise-le</h2>
-
-        <div class="field">
-          <span class="field-label">Modèle</span>
-          <div class="template-grid" id="templateGrid">
-            <button type="button" class="template-card is-active" data-template="gold">
-              <span class="template-swatch swatch-gold"></span>
-              <span class="template-name">Or &amp; Noir</span>
-            </button>
-            <button type="button" class="template-card" data-template="midnight">
-              <span class="template-swatch swatch-midnight"></span>
-              <span class="template-name">Minuit étoilé</span>
-            </button>
-            <button type="button" class="template-card" data-template="confetti">
-              <span class="template-swatch swatch-confetti"></span>
-              <span class="template-name">Confettis</span>
-            </button>
-            <button type="button" class="template-card" data-template="burkina">
-              <span class="template-swatch swatch-burkina"></span>
-              <span class="template-name">Burkina</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="field">
-          <span class="field-label">Format</span>
-          <div class="format-toggle" id="formatToggle">
-            <button type="button" class="format-btn is-active" data-format="square">Carré</button>
-            <button type="button" class="format-btn" data-format="story">Story 9:16</button>
-          </div>
-        </div>
+        <h2 class="section-title">Crée ton badge</h2>
 
         <label class="field">
-          <span class="field-label">Ton prénom (optionnel)</span>
+          <span class="field-label">Ton prénom</span>
           <input type="text" id="nameInput" class="input" placeholder="Ex : Sara" maxlength="28" autocomplete="name">
         </label>
 
@@ -161,24 +131,10 @@
           <input type="range" id="zoomInput" class="range" min="100" max="220" value="100">
         </div>
 
-        <div class="field">
-          <div class="field-row">
-            <span class="field-label">Stickers</span>
-            <span class="field-value muted-small">clique pour ajouter</span>
-          </div>
-          <div class="sticker-palette" id="stickerPalette">
-            <button type="button" class="sticker-btn" data-sticker="text:J'Y SERAI !">J'y serai !</button>
-            <button type="button" class="sticker-btn" data-sticker="text:2027">2027</button>
-            <button type="button" class="sticker-btn" data-sticker="emoji:🥂">🥂</button>
-            <button type="button" class="sticker-btn" data-sticker="emoji:✨">✨</button>
-            <button type="button" class="sticker-btn" data-sticker="emoji:🎆">🎆</button>
-            <button type="button" class="sticker-btn" data-sticker="emoji:⭐">⭐</button>
-            <button type="button" class="sticker-btn" data-sticker="emoji:🎉">🎉</button>
-          </div>
-          <p class="hint hint-compact">
-            <span>Glisse un sticker sur le badge pour le placer. Double-clique dessus pour le supprimer.</span>
-          </p>
-        </div>
+        <p class="hint">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Glisse la photo sur le badge pour l’ajuster.</span>
+        </p>
 
         <div class="actions">
           <button type="button" class="btn btn-primary" id="downloadBtn">
@@ -196,10 +152,10 @@
       <div class="preview card">
         <div class="preview-head">
           <p class="step-label">Aperçu</p>
-          <p class="preview-note" id="previewNote">Format carré, prêt à partager</p>
+          <p class="preview-note" id="previewNote">Format story 9:16, prêt à partager</p>
         </div>
-        <div class="canvas-wrap" id="canvasWrap">
-          <canvas id="badgeCanvas" width="1080" height="1080" aria-label="Aperçu du badge J'y serai" role="img"></canvas>
+        <div class="canvas-wrap story" id="canvasWrap">
+          <canvas id="badgeCanvas" width="1080" height="1920" aria-label="Aperçu du badge J'y serai" role="img"></canvas>
         </div>
         <p class="share-note">Télécharge ton badge et partage-le en story pour annoncer : <strong>J'y serai !</strong></p>
       </div>
