@@ -3,58 +3,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>J'y serai ! — Dîner du Nouvel An | AEBM Mohammédia</title>
-  <meta name="description" content="Crée ton badge J'Y SERAI pour le Dîner du Nouvel An de l'AEBM Mohammédia — 31 décembre à 21h au Manoir.">
+  <title>J'y serai ! — Dîner du Nouvel An 2027 | AEBM Mohammédia</title>
+  <meta name="description" content="Crée ton badge J'Y SERAI pour le Dîner du Nouvel An 2027 de l'AEBM Mohammédia — 31 décembre à 21h au Manoir.">
   <meta name="theme-color" content="#0e0c0a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="page-bg" aria-hidden="true">
     <span class="glow glow-a"></span>
     <span class="glow glow-b"></span>
+    <span class="sparkle-field" id="sparkleField"></span>
   </div>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
+    <div class="brand-mark">
+      <img src="assets/logo-aebm.png" alt="Logo AEBM Mohammédia" class="brand-logo">
+    </div>
     <p class="eyebrow">AEBM Mohammédia présente</p>
-    <h1 class="hero-title">Dîner du <span class="gold">Nouvel An</span></h1>
-    <p class="hero-sub">Crée ton badge et montre que tu seras de la fête.</p>
+    <h1 class="hero-title">Dîner du <span class="gold">Nouvel An</span> <span class="year">2027</span></h1>
+    <p class="hero-sub">On referme le chapitre en beauté. Et toi, tu y seras ?</p>
+
+    <div class="countdown" id="countdown" aria-label="Compte à rebours">
+      <div class="countdown-item">
+        <span class="countdown-num" id="cdDays">00</span>
+        <span class="countdown-label">Jours</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cdHours">00</span>
+        <span class="countdown-label">Heures</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cdMins">00</span>
+        <span class="countdown-label">Minutes</span>
+      </div>
+      <div class="countdown-sep" aria-hidden="true">:</div>
+      <div class="countdown-item">
+        <span class="countdown-num" id="cdSecs">00</span>
+        <span class="countdown-label">Secondes</span>
+      </div>
+    </div>
+    <p class="countdown-note" id="countdownNote">avant la fête — 31 décembre à 21h</p>
   </header>
 
   <main class="container">
     <section class="intro card">
       <p class="intro-text">
-        L'AEBM Mohammédia vous invite à célébrer le Nouvel An autrement, le temps d'un dîner entre nous pour refermer ce chapitre en beauté. 🥂
+        Entre deux éclats de rire, quelques jeux, des anniversaires à trinquer et la piste qui s'anime, tout est réuni pour une vraie parenthèse. 🥂
       </p>
-      <div class="event-meta">
-        <div class="meta-item">
-          <span class="meta-label">Date</span>
-          <span class="meta-value">31 décembre</span>
+      <div class="event-cards">
+        <div class="event-card">
+          <div class="event-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <span class="event-card-label">Date</span>
+          <span class="event-card-value">31 décembre</span>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Heure</span>
-          <span class="meta-value">21h</span>
+        <div class="event-card">
+          <div class="event-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <span class="event-card-label">Heure</span>
+          <span class="event-card-value">21h</span>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Lieu</span>
-          <span class="meta-value">Le Manoir</span>
+        <div class="event-card">
+          <div class="event-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <span class="event-card-label">Lieu</span>
+          <span class="event-card-value">Le Manoir</span>
+          <a class="event-card-link" href="https://www.google.com/maps/search/?api=1&query=Le+Manoir+Mohammedia" target="_blank" rel="noopener noreferrer">Voir sur la carte</a>
         </div>
-        <div class="meta-item">
-          <span class="meta-label">Tarif</span>
-          <span class="meta-value">40 DH solo / 75 DH couple</span>
+        <div class="event-card">
+          <div class="event-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </div>
+          <span class="event-card-label">Tarif</span>
+          <span class="event-card-value">40 DH solo</span>
+          <span class="event-card-sub">75 DH couple</span>
         </div>
       </div>
-      <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSc7w0LPdTPhue-KIiCXKTJ4eqLMMxYZrft2ZkadVU5JeMMFqg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
-        S'inscrire au dîner
-      </a>
+      <div class="intro-actions">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSc7w0LPdTPhue-KIiCXKTJ4eqLMMxYZrft2ZkadVU5JeMMFqg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+          Je m'inscris
+        </a>
+        <a class="btn btn-outline" id="whatsappSharePage" href="#" target="_blank" rel="noopener noreferrer">
+          Partager sur WhatsApp
+        </a>
+      </div>
     </section>
 
     <section class="workspace">
       <div class="controls card">
         <p class="step-label">Ton badge</p>
         <h2 class="section-title">Personnalise-le</h2>
+
+        <div class="field">
+          <span class="field-label">Modèle</span>
+          <div class="template-grid" id="templateGrid">
+            <button type="button" class="template-card is-active" data-template="gold">
+              <span class="template-swatch swatch-gold"></span>
+              <span class="template-name">Or &amp; Noir</span>
+            </button>
+            <button type="button" class="template-card" data-template="midnight">
+              <span class="template-swatch swatch-midnight"></span>
+              <span class="template-name">Minuit étoilé</span>
+            </button>
+            <button type="button" class="template-card" data-template="confetti">
+              <span class="template-swatch swatch-confetti"></span>
+              <span class="template-name">Confettis</span>
+            </button>
+            <button type="button" class="template-card" data-template="burkina">
+              <span class="template-swatch swatch-burkina"></span>
+              <span class="template-name">Burkina</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Format</span>
+          <div class="format-toggle" id="formatToggle">
+            <button type="button" class="format-btn is-active" data-format="square">Carré</button>
+            <button type="button" class="format-btn" data-format="story">Story 9:16</button>
+          </div>
+        </div>
 
         <label class="field">
           <span class="field-label">Ton prénom (optionnel)</span>
@@ -84,15 +161,32 @@
           <input type="range" id="zoomInput" class="range" min="100" max="220" value="100">
         </div>
 
-        <p class="hint">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-          <span>Astuce : sur le badge, glisse la photo pour la repositionner.</span>
-        </p>
+        <div class="field">
+          <div class="field-row">
+            <span class="field-label">Stickers</span>
+            <span class="field-value muted-small">clique pour ajouter</span>
+          </div>
+          <div class="sticker-palette" id="stickerPalette">
+            <button type="button" class="sticker-btn" data-sticker="text:J'Y SERAI !">J'y serai !</button>
+            <button type="button" class="sticker-btn" data-sticker="text:2027">2027</button>
+            <button type="button" class="sticker-btn" data-sticker="emoji:🥂">🥂</button>
+            <button type="button" class="sticker-btn" data-sticker="emoji:✨">✨</button>
+            <button type="button" class="sticker-btn" data-sticker="emoji:🎆">🎆</button>
+            <button type="button" class="sticker-btn" data-sticker="emoji:⭐">⭐</button>
+            <button type="button" class="sticker-btn" data-sticker="emoji:🎉">🎉</button>
+          </div>
+          <p class="hint hint-compact">
+            <span>Glisse un sticker sur le badge pour le placer. Double-clique dessus pour le supprimer.</span>
+          </p>
+        </div>
 
         <div class="actions">
           <button type="button" class="btn btn-primary" id="downloadBtn">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             Télécharger mon badge
+          </button>
+          <button type="button" class="btn btn-outline" id="whatsappShareBadge" type="button">
+            Partager sur WhatsApp
           </button>
           <button type="button" class="btn btn-ghost" id="resetBtn">Réinitialiser</button>
         </div>
@@ -102,9 +196,9 @@
       <div class="preview card">
         <div class="preview-head">
           <p class="step-label">Aperçu</p>
-          <p class="preview-note">Format carré, prêt à partager</p>
+          <p class="preview-note" id="previewNote">Format carré, prêt à partager</p>
         </div>
-        <div class="canvas-wrap">
+        <div class="canvas-wrap" id="canvasWrap">
           <canvas id="badgeCanvas" width="1080" height="1080" aria-label="Aperçu du badge J'y serai" role="img"></canvas>
         </div>
         <p class="share-note">Télécharge ton badge et partage-le en story pour annoncer : <strong>J'y serai !</strong></p>
@@ -113,10 +207,18 @@
   </main>
 
   <footer class="site-footer">
+    <img src="assets/logo-aebm.png" alt="Logo AEBM Mohammédia" class="footer-logo">
     <p class="footer-brand">AEBM Mohammédia</p>
-    <p class="footer-sub">Dîner du Nouvel An • 31 décembre • Le Manoir</p>
+    <p class="footer-sub">Dîner du Nouvel An 2027 • 31 décembre • Le Manoir</p>
   </footer>
 
+  <div class="mobile-cta" id="mobileCta">
+    <a class="btn btn-primary mobile-cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSc7w0LPdTPhue-KIiCXKTJ4eqLMMxYZrft2ZkadVU5JeMMFqg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+      Je m'inscris au dîner
+    </a>
+  </div>
+
+  <script src="logo-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
