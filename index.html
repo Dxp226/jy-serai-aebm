@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J'y serai ! — Dîner du Nouvel An | AEBM Mohammédia</title>
+  <meta name="description" content="Crée ton badge J'Y SERAI pour le Dîner du Nouvel An de l'AEBM Mohammédia — 31 décembre à 21h au Manoir.">
+  <meta name="theme-color" content="#0e0c0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="site-header">
+    <p class="eyebrow">AEBM Mohammédia présente</p>
+    <h1 class="hero-title">Dîner du <span class="gold">Nouvel An</span></h1>
+    <p class="hero-sub">Crée ton badge et montre que tu seras de la fête.</p>
+  </header>
+
+  <main class="container">
+    <section class="intro card">
+      <p class="intro-text">
+        L'AEBM Mohammédia vous invite à célébrer le Nouvel An autrement, le temps d'un dîner entre nous pour refermer ce chapitre en beauté. 🥂
+      </p>
+      <div class="event-meta">
+        <div class="meta-item">
+          <span class="meta-label">Date</span>
+          <span class="meta-value">31 décembre</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Heure</span>
+          <span class="meta-value">21h</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Lieu</span>
+          <span class="meta-value">Le Manoir</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Tarif</span>
+          <span class="meta-value">40 DH solo / 75 DH couple</span>
+        </div>
+      </div>
+      <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSc7w0LPdTPhue-KIiCXKTJ4eqLMMxYZrft2ZkadVU5JeMMFqg/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer">
+        S'inscrire au dîner
+      </a>
+    </section>
+
+    <section class="workspace">
+      <div class="controls card">
+        <p class="step-label">Ton badge</p>
+        <h2 class="section-title">Personnalise-le</h2>
+
+        <label class="field">
+          <span class="field-label">Ton prénom (optionnel)</span>
+          <input type="text" id="nameInput" class="input" placeholder="Ex : Sara" maxlength="28" autocomplete="name">
+        </label>
+
+        <div class="field">
+          <span class="field-label">Ta photo</span>
+          <label class="upload-zone" id="uploadZone" for="photoInput" tabindex="0">
+            <input type="file" id="photoInput" accept="image/*" hidden>
+            <div class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+            <span class="upload-main">Clique pour ajouter ta photo</span>
+            <span class="upload-sub">ou glisse-dépose une image ici</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <div class="field-row">
+            <span class="field-label">Zoom de la photo</span>
+            <span class="field-value" id="zoomValue">100%</span>
+          </div>
+          <input type="range" id="zoomInput" class="range" min="100" max="220" value="100">
+        </div>
+
+        <p class="hint">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="vertical-align:-2px;flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          <span>Astuce : sur le badge, glisse la photo pour la repositionner.</span>
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="downloadBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Télécharger mon badge
+          </button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Réinitialiser</button>
+        </div>
+        <p class="privacy-note">Ta photo reste sur ton appareil — rien n'est envoyé en ligne.</p>
+      </div>
+
+      <div class="preview card">
+        <div class="preview-head">
+          <p class="step-label">Aperçu</p>
+          <p class="preview-note">Format carré, prêt à partager</p>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="badgeCanvas" width="1080" height="1080" aria-label="Aperçu du badge J'y serai" role="img"></canvas>
+        </div>
+        <p class="share-note">Télécharge ton badge et partage-le en story pour annoncer : <strong>J'y serai !</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-brand">AEBM Mohammédia</p>
+    <p class="footer-sub">Dîner du Nouvel An • 31 décembre • Le Manoir</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
