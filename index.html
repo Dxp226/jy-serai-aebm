@@ -254,8 +254,8 @@ const state = { name:"", img:null, zoom:100, ox:0, oy:0 };
 const assets = { bg:null, logo:null };
 
 /* Géométrie */
-const LOGO_W = 560, LOGO_Y = 150;
-const PCX = 540, PCY = 1065, R = 320;          // cadre photo (agrandi)
+const LOGO_W = 480, LOGO_Y = 176;
+const PCX = 540, PCY = 1040, R = 252;          // cadre photo (agrandi)
 
 function loadImage(src){ return new Promise((ok,ko)=>{ const i = new Image(); i.onload=()=>ok(i); i.onerror=ko; i.src = src; }); }
 function fontsReady(){
@@ -328,20 +328,26 @@ function draw(){
     logoBottom = LOGO_Y + lh;
   }
 
-  /* 4. Titres */
-  const yKicker = logoBottom + 56;
+  /* 4. Titres (positionnés en chaîne ; sécurité anti-chevauchement) */
+  let yKicker = logoBottom + 56;
+  let yTitle = yKicker + 104;
+  let yOrn = yTitle + 98;
+  let yDate = yOrn + 56;
+  const ringTop = PCY - (R + 36); // haut du grand anneau = 752
+  const minGap = 30;
+  const overlap = (yDate + minGap) - ringTop;
+  if (overlap > 0) { yKicker -= overlap; yTitle -= overlap; yOrn -= overlap; yDate -= overlap; }
+
   plainText("DÎNER DU NOUVEL AN 2027", 540, yKicker, 600, SANS, 31, 7, "#f0d489");
-  const yTitle = yKicker + 96;
   goldText("J’Y SERAI !", 540, yTitle, 800, SERIF, 150, 900, 3);
   [[120,yTitle-40,8],[962,yTitle-70,7],[190,yTitle+82,5],[902,yTitle+84,10],[96,yTitle+132,4]].forEach(s=>sparkle(...s));
 
   /* ornement */
-  const yOrn = yTitle + 98;
   ctx.save(); ctx.strokeStyle = "#d6aa4c"; ctx.lineWidth = 2;
   [[250,500],[580,830]].forEach(([a,b])=>{ ctx.beginPath(); ctx.moveTo(a,yOrn); ctx.lineTo(b,yOrn); ctx.stroke(); });
   ctx.fillStyle = "#ecc86e"; ctx.beginPath(); ctx.moveTo(540,yOrn-13); ctx.lineTo(553,yOrn); ctx.lineTo(540,yOrn+13); ctx.lineTo(527,yOrn); ctx.closePath(); ctx.fill();
   ctx.fillStyle = "#d6aa4c"; [504,576].forEach(x=>{ ctx.beginPath(); ctx.arc(x,yOrn,4,0,6.283); ctx.fill(); }); ctx.restore();
-  plainText("JEUDI 31 DÉCEMBRE", 540, yOrn + 56, 600, SANS, 36, 5, "#f6ecd6");
+  plainText("JEUDI 31 DÉCEMBRE", 540, yDate, 600, SANS, 36, 5, "#f6ecd6");
 
   /* 5. Cadre photo */
   ctx.save(); ctx.shadowColor = "rgba(226,185,92,.6)"; ctx.shadowBlur = 80; ctx.fillStyle = "#000";
@@ -368,7 +374,7 @@ function draw(){
   [-52,24,142,206].forEach(a=>{ const t=a*Math.PI/180; sparkle(PCX+(R+26)*Math.cos(t), PCY+(R+26)*Math.sin(t), 9); });
 
   /* 6. Ruban du prénom */
-  const pw = 760, ph = 132, px = PCX - pw/2, py = PCY + R - 42;
+  const pw = 520, ph = 104, px = PCX - pw/2, py = PCY + R - 36;
   ctx.save(); ctx.fillStyle = "#8f6420";
   ctx.beginPath(); ctx.moveTo(px-40,py+16); ctx.lineTo(px+14,py+16); ctx.lineTo(px+14,py+ph+16); ctx.lineTo(px-40,py+ph+16); ctx.lineTo(px-12,py+ph/2+16); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(px+pw+40,py+16); ctx.lineTo(px+pw-14,py+16); ctx.lineTo(px+pw-14,py+ph+16); ctx.lineTo(px+pw+40,py+ph+16); ctx.lineTo(px+pw+12,py+ph/2+16); ctx.closePath(); ctx.fill();
@@ -377,12 +383,11 @@ function draw(){
   ctx.fillStyle = pg; ctx.fillRect(px,py,pw,ph); ctx.restore();
   const nm = (state.name.trim() || "Ton prénom").toLocaleUpperCase("fr");
   ctx.save(); ctx.fillStyle = "#2c1b05";
-  const nameTrack = Math.max(4, Math.min(12, 12 - Math.max(0, nm.length - 10) * 0.6));
-  ctx.font = "800 " + fitSize(nm, 800, SERIF, 78, pw-120, nameTrack) + "px " + SERIF;
-  drawTracked(nm, PCX, py+ph/2+4, nameTrack); ctx.restore();
+  ctx.font = "800 " + fitSize(nm, 800, SERIF, 66, pw-110, 12) + "px " + SERIF;
+  drawTracked(nm, PCX, py+ph/2+3, 12); ctx.restore();
 
   /* 7. Bandeau du bas : lieu et horaire */
-  const bx = 90, by = 1705, bw = 900, bh = 188;
+  const bx = 110, by = 1676, bw = 860, bh = 188;
   ctx.save(); roundRect(bx,by,bw,bh,36); ctx.fillStyle = "rgba(10,8,5,.66)"; ctx.fill();
   ctx.lineWidth = 2.5; ctx.strokeStyle = "rgba(226,185,92,.75)"; ctx.stroke(); ctx.restore();
   goldText("AU MANOIR", 540, by+68, 800, SERIF, 84, bw-120, 8, false);
